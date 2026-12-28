@@ -2,8 +2,8 @@
 // plus the How to play text that the in-game Rules dialog reuses. Pure string builders and two small
 // form helpers; main.js owns the wiring.
 // Snowy River has no Playtest switches: there is no rules panel, no rules note and no
-// variant plumbing here; every game is the standard (v6) rules. There is no rule book link: the printed
-// rule book describes the older rules, so the game's own How to play is the only rules text.
+// variant plumbing here; every game is the standard (v6) rules. There is no rule book link: the game's own
+// How to play is the only rules text on the page.
 
 import { SUIT_ORDER, SUIT_NAMES, SUIT_ICONS } from '../engine/index.js';
 import { GAME_NAME, GAME_TAGLINE, FOOTER_VERSION, MAX_SEATS, PLAYER_COUNTS, AT_A_GLANCE } from '../game-config.js';

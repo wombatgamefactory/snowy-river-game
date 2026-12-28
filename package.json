@@ -2,6 +2,7 @@
   "name": "snowy-river-game",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Browser version of the card game Snowy River",
   "scripts": {

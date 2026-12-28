@@ -103,3 +103,7 @@ The engine never touches the page, so the same code runs in the browser, in the 
 ## Credits
 
 Game design: Dean Morris, Wombat Game Factory. Inspired by the Australian poem "The Man from Snowy River" by A. B. "Banjo" Paterson (1890).
+
+## Copyright
+
+© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE.md).

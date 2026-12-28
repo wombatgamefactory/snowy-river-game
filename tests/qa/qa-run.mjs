@@ -475,9 +475,9 @@ await scenario('Static: every referenced path is an exact-case match; lower-case
   const onDisk = [...served].filter((f) => f.startsWith(`${SUB}/assets/`) && !/manifest\.json$/.test(f)).map((f) => f.slice(`${SUB}/assets/`.length));
   const listed = new Set(list.map((a) => a.file));
   check(`every published image is in the manifest and every manifest entry is a published file (${onDisk.length} files, ${list.length} entries)`, onDisk.every((f) => listed.has(f)) && list.every((a) => served.has(`${SUB}/assets/${a.file}`)), `unlisted: ${onDisk.filter((f) => !listed.has(f)).join(', ')}`);
-  check('names are lower-case with no spaces (README aside)', [...served].every((f) => !/\s/.test(f) && (f === `${SUB}/README.md` || f === f.toLowerCase())));
+  check('names are lower-case with no spaces (README and LICENSE aside)', [...served].every((f) => !/\s/.test(f) && (f === `${SUB}/README.md` || f === `${SUB}/LICENSE.md` || f === f.toLowerCase())));
   const big = [...served].filter((f) => fs.statSync(path.join(SITE, f)).size > 500 * 1024 && !/\/rules\/[a-z0-9-]+\.pdf$/.test(f));
-  check('no file over 500 KB except the old printed rule book, which stays in rules/ unlinked', big.length === 0, big.join(', '));
+  check('no file over 500 KB except the printed rule book, which stays in rules/ unlinked', big.length === 0, big.join(', '));
   const gone = ['mountain-up', 'mountain-down', 'mountain-6', 'mountain-7', 'chase-2', 'chase-3', 'watch', 'chase', 'brumby-front'];
   check('the v5 art is gone (Mountain, Chase, Watch) and so is the mob marker, with no manifest entry left', gone.every((f) => !served.has(`${SUB}/assets/cards/${f}.webp`)) && !served.has(`${SUB}/assets/mob-marker.webp`) && !list.some((a) => /mob-marker|mountain|chase|watch/i.test(`${a.id} ${a.file}`)));
   const cardFaces = ['escape', 'climb', 'descent', 'muster', 'home'].flatMap((s) => Array.from({ length: 12 }, (_, i) => `assets/cards/card-${s}-${i + 1}.webp`));
@@ -1357,7 +1357,7 @@ await scenario('Console and server log', async () => {
   const missing = requestLog.filter((r) => r.status === 404 && r.url !== '/');
   check('the server log has no 404 (the origin root aside)', missing.length === 0, missing.slice(0, 3).map((r) => r.url).join(' '));
   check('no console.log / info / debug output anywhere in the run (no debug logs in the render path)', debugLogs.length === 0, debugLogs.slice(0, 3).join(' || '));
-  check('nothing requested the old rule book PDF or any rules/ file', !requestLog.some((r) => /\/rules\//.test(r.url)), requestLog.filter((r) => /\/rules\//.test(r.url)).map((r) => r.url).join(' '));
+  check('nothing requested the rule book PDF or any rules/ file', !requestLog.some((r) => /\/rules\//.test(r.url)), requestLog.filter((r) => /\/rules\//.test(r.url)).map((r) => r.url).join(' '));
   check('nothing requested a removed v5 image (Mountain, Chase, Watch, mob marker)', !requestLog.some((r) => /mountain|chase|watch|mob-marker/i.test(r.url)), requestLog.filter((r) => /mountain|chase|watch|mob-marker/i.test(r.url)).map((r) => r.url).join(' '));
 }, { always: true });
 

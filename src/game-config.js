@@ -15,11 +15,11 @@ export const GAME_SLUG = fill('snowy-river', 'demo-tricks');
 export const GAME_TAGLINE = fill('The big horses win going up. Over the top, the smallest horse wins.', 'A plain must-follow trick-taker to prove the kit.');
 /** Where the finished game is published (trailing slash). */
 export const PUBLISH_URL = fill('https://www.wombatgamefactory.com/snowy-river-game/', 'https://www.wombatgamefactory.com/demo-tricks-game/');
-/** No rule book link: the printed rule book (rules/snowy-river-rule-book-v3.pdf, kept in the repo, unlinked) describes the
- *  older rules, so the game's own How to play is the only rules text. Empty on purpose; nothing links to it. */
+/** No rule book link: the printed rule book (rules/snowy-river-rule-book-v6.pdf) is kept in the repo, unlinked, and the
+ *  game's own How to play is the only rules text on the page. Empty on purpose; nothing links to it. */
 export const RULEBOOK_URL = '';
 /** Footer line under the setup form. */
-export const FOOTER_VERSION = 'Version 6 rules';
+export const FOOTER_VERSION = '© 2026 Dean Morris. All rights reserved. · Version 6 rules';
 
 /** The public contact address for bug reports (never a personal address). */
 export const CONTACT_EMAIL = 'info@wombatgamefactory.com';
